@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 Clasificador de Reciclaje para Niños</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 ¡Ayuda a Salvar el Planeta! 🌱</h1>
+            <p>¡Clasifica los materiales y aprende a reciclar!</p>
+        </header>
+
+        <div class="game-area">
+            <div class="camera-section">
+                <div class="webcam-container">
+                    <canvas id="canvas"></canvas>
+                    <div id="webcam-container"></div>
+                </div>
+                
+                <div class="controls">
+                    <button id="start-btn" class="btn btn-primary">📷 ¡Empezar a Jugar!</button>
+                    <button id="capture-btn" class="btn btn-secondary" disabled>📸 ¡Clasificar!</button>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <div class="prediction-container">
+                    <h2>🔍 ¿Qué material es?</h2>
+                    <div id="label-container">
+                        <div class="waiting-message">
+                            <div class="emoji">🤖</div>
+                            <p>¡Muestra un objeto a la cámara y presiona clasificar!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recycling-bins">
+                    <div class="bin carton-bin">
+                        <div class="bin-icon">📦</div>
+                        <h3>Cartón</h3>
+                        <p>¡Cajas y papel!</p>
+                    </div>
+                    <div class="bin plastic-bin">
+                        <div class="bin-icon">🥤</div>
+                        <h3>Plástico</h3>
+                        <p>¡Botellas y envases!</p>
+                    </div>
+                    <div class="bin metal-bin">
+                        <div class="bin-icon">🥫</div>
+                        <h3>Hierro</h3>
+                        <p>¡Latas y metales!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="score-section">
+            <div class="score-card">
+                <h3>🏆 Tu Puntuación</h3>
+                <div class="score" id="score">0</div>
+                <div class="streak">Racha: <span id="streak">0</span> 🔥</div>
+            </div>
+        </div>
+
+        <div class="tips-section">
+            <h3>💡 ¿Sabías que...?</h3>
+            <div class="tip-carousel">
+                <div class="tip active">
+                    <span class="tip-emoji">♻️</span>
+                    <p>Reciclar una lata de aluminio ahorra energía suficiente para hacer funcionar un televisor por 3 horas</p>
+                </div>
+                <div class="tip">
+                    <span class="tip-emoji">🌳</span>
+                    <p>Reciclar una tonelada de papel salva 17 árboles</p>
+                </div>
+                <div class="tip">
+                    <span class="tip-emoji">🐠</span>
+                    <p>Las botellas de plástico pueden tardar hasta 450 años en descomponerse</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="celebration" id="celebration">
+        <div class="celebration-content">
+            <div class="celebration-emoji">🎉</div>
+            <h2>¡Excelente!</h2>
+            <p>¡Has clasificado correctamente!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
